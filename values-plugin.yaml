@@ -1,0 +1,25 @@
+image:
+  repository: dhananshan/kong-with-myplugin
+  tag: "4.0.14"
+  pullPolicy: Always
+
+env:
+  pluginserver_myplugin_socket: /tmp/myplugin.socket
+  pluginserver_myplugin_start_cmd: "/usr/local/bin/kong-python-pluginserver --plugins-directory /usr/local/share/lua/5.1/kong/python-plugins --no-lua-style --socket /tmp/myplugin.socket"
+  pluginserver_myplugin_query_cmd: "/usr/local/bin/kong-python-pluginserver --plugins-directory /usr/local/share/lua/5.1/kong/python-plugins --no-lua-style --dump-all-plugins"
+  pluginserver_names: myplugin
+  plugins: bundled,myplugin
+
+proxy:
+  type: LoadBalancer
+  livenessProbe:
+    initialDelaySeconds: 20
+    periodSeconds: 10
+    failureThreshold: 5
+    
+admin:
+  enabled: true
+  type: ClusterIP
+  http:
+    enabled: true
+    servicePort: 8001
